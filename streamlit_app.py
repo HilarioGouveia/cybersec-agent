@@ -41,6 +41,9 @@ st.markdown(
     .guardrail-rose { border-left: 3px solid var(--rose); }
     .output-green { border-left: 3px solid var(--green); }
     [data-testid="stMetric"] { border: 1px solid #203c59; border-radius: 12px; padding: 12px; background: #0d1b31; }
+    @media (max-width: 760px) {
+      .st-key-main-panel, .st-key-context-panel { height: auto !important; max-height: none !important; overflow: visible !important; }
+    }
     </style>
     ''',
     unsafe_allow_html=True,
@@ -107,8 +110,12 @@ def render_messages(conversation):
 provider, model, endpoint = provider_configuration()
 
 with st.sidebar:
-    st.markdown('## 🛡️ Agent Hub')
-    st.caption('Plataforma modular de agentes de IA')
+    logo_col, brand_col = st.columns([0.32, 0.68], vertical_alignment='center')
+    with logo_col:
+        st.image('assets/cybersec-agent-mark.svg', width=54, alt='Emblema digital CyberSec Agent')
+    with brand_col:
+        st.markdown('### AGENT HUB')
+        st.caption('CyberSec workspace')
     st.divider()
 
     st.markdown('### Agentes')
@@ -160,7 +167,7 @@ st.title(agent.name + '  ' + agent.icon)
 st.markdown('<p class="agent-subtitle">' + agent.title + '</p>', unsafe_allow_html=True)
 
 main_col, context_col = st.columns([0.72, 0.28], gap='large')
-with main_col:
+with main_col.container(height=620, border=True, key='main-panel', autoscroll=True):
     st.markdown('#### ' + conversation['title'])
     render_messages(conversation)
 
@@ -209,7 +216,7 @@ with main_col:
             conversation['messages'].append({'role': 'assistant', 'content': 'Não foi possível concluir: ' + str(exc)})
         st.rerun()
 
-with context_col:
+with context_col.container(height=620, border=True, key='context-panel'):
     st.markdown('### Perfil do agente')
     st.markdown('<div class="semantic-card"><strong>' + agent.name + '</strong><small>' + agent.description + '</small></div>', unsafe_allow_html=True)
 
