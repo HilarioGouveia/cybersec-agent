@@ -1,14 +1,22 @@
 # CyberSec Agent 🛡️
 
-Agente declarativo de **cibersegurança defensiva** com sete Skills especializadas. Inspirado na organização do [DIO Agent](https://github.com/digitalinnovationone/dio-agent), mas com conteúdo e políticas próprios.
+Agente declarativo de **cibersegurança defensiva** com sete Skills especializadas  e harness. Inspirado na organização do [DIO Agent](https://github.com/digitalinnovationone/dio-agent), mas com conteúdo e políticas próprios.
 
 ## Início rápido
 
-1. Extraia o repositório e abra a pasta `cybersec-agent` no harness compatível com `AGENTS.md`.
+O projeto requer Python 3.10 ou superior e usa `uv` para gerenciar o ambiente. Não há dependências Python de terceiros. Instale o `uv` seguindo a [documentação oficial](https://docs.astral.sh/uv/getting-started/installation/) e, na raiz do repositório, execute:
+
+```bash
+uv sync
+uv run python -m harness --ask "Analise estes logs de exemplo e apresente hipóteses sem inventar eventos."
+```
+
+Para usar o projeto com um harness externo, como Codex, abra a pasta do repositório nesse ambiente. Para iniciar o CLI ou a interface Web próprios, copie `.env.example` para `.env` e siga o guia unificado [`HARNESS.md`](HARNESS.md).
+
+1. Abra a pasta `cybersec-agent` no harness compatível com `AGENTS.md`.
 2. Verifique se o harness lê `AGENTS.md` e consegue acessar `skills/*/SKILL.md` (a compatibilidade varia conforme o ambiente).
 3. Para Claude Code, use o `CLAUDE.md` incluído, que aponta para o arquivo central.
-4. Teste: **"Analise estes logs de exemplo e apresente hipóteses sem inventar eventos."**
-5. Configure integrações e permissões separadamente se desejar consultas a SIEM, EDR ou outras fontes. Nenhuma integração vem conectada por padrão.
+4. Configure integrações e permissões separadamente se desejar consultas a SIEM, EDR ou outras fontes. Nenhuma integração vem conectada por padrão.
 
 ## Estrutura
 
@@ -19,6 +27,8 @@ Agente declarativo de **cibersegurança defensiva** com sete Skills especializad
 - `agent/prompts/report-template.md`: modelo de relatório.
 - `skills/<nome>/SKILL.md`: sete habilidades com metadados e fluxos.
 - `docs/architecture.md`: desenho e manutenção.
+- [`docs/glossary.md`](docs/glossary.md): glossário de termos e siglas usados no projeto.
+- [`docs/youcom-mcp.md`](docs/youcom-mcp.md): referência para conectar a busca do You.com via MCP.
 - `docs/test-cases.md`: casos para validação manual.
 
 ## Skills
@@ -45,3 +55,11 @@ O agente não está conectado a ferramentas reais. Para qualquer operação exte
 - [CVE](https://www.cve.org/) e [NVD](https://nvd.nist.gov/)
 
 Conteúdo de referência resumido. Consulte as fontes originais para atualizações e detalhes de licenciamento.
+
+## Formas de uso
+
+O projeto pode ser usado em um harness externo compatível com `AGENTS.md` ou pelo harness próprio, que inclui CLI e Web. O guia [`HARNESS.md`](HARNESS.md) cobre configuração e comandos para as duas opções.
+
+### Pesquisa na web
+
+Em um harness externo, use a busca nativa quando disponível. Se ele não oferecer busca, é possível configurar uma integração MCP compatível; consulte o [guia local do You.com MCP](docs/youcom-mcp.md) e confira a compatibilidade com o seu harness. O CLI e a Web deste projeto não incluem busca na web.
