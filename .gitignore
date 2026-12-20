@@ -5,5 +5,8 @@
 *.key
 *.pem
 __pycache__/
+.venv/
+.python-version
+.uv-cache/
 .cache/
 .DS_Store

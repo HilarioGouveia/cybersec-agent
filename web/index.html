@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#071225">
+<title>CyberSec Agent | Security Operations Console</title>
+<link rel="stylesheet" href="/style.css">
+<script src="/app.js" defer></script>
+</head>
+<body>
+<div class="app">
+<aside class="sidebar">
+  <div class="brand"><span class="shield">⬡</span><span><strong>CYBERSEC<span class="accent">/</span>AGENT</strong><small>DEFENSIVE AI SYSTEM</small></span></div>
+  <div class="side-section">WORKSPACE</div>
+  <nav aria-label="Navegação" class="nav">
+    <button class="nav-btn active" data-view="overview"><span>▦</span> Visão geral</button>
+    <button class="nav-btn" data-view="chat"><span>◈</span> Chat do agente</button>
+    <button class="nav-btn" data-view="skills"><span>◇</span> Skills <b class="count">07</b></button>
+    <button class="nav-btn" data-view="knowledge"><span>▤</span> Conhecimento</button>
+    <button class="nav-btn" data-view="activity"><span>◷</span> Atividade</button>
+  </nav>
+  <div class="side-section second">AMBIENTE</div>
+  <div class="offline-info"><div><span class="dot"></span> Harness local</div><small>Conexão restrita a localhost</small></div>
+  <div class="sidebar-bottom"><span class="avatar">CS</span><span><strong>CyberSec Operator</strong><small>Workspace pessoal</small></span><span class="chev">⌄</span></div>
+</aside>
+<div class="mainwrap">
+<header class="topbar"><div class="crumb">WORKSPACE <span>/</span> <strong id="breadcrumb">Visão geral</strong></div><div class="top-actions"><span class="status-pill"><span class="dot"></span><span id="top-status">Conectando...</span></span><span class="version">v1.0 · MVP</span></div></header>
+<main class="content">
+<section class="intro"><div class="eyebrow"><span class="line"></span> SECURITY INTELLIGENCE PLATFORM</div><h1>CyberSec <span>Agent</span><span class="h-spark">✦</span></h1><p>Seu centro de operações de IA para análise, detecção e resposta em cibersegurança.</p></section>
+<section class="metrics" aria-label="Indicadores"><div class="metric"><div class="metric-top">SKILLS DISPONÍVEIS <span>◇</span></div><div class="metric-number">07 <small>ativas</small></div><div class="metric-note"><span class="low-dot"></span> Prontas para seleção</div></div><div class="metric"><div class="metric-top">MOTOR DO AGENTE <span>⬡</span></div><div class="metric-text" id="model-label">Carregando</div><div class="metric-note" id="model-note">Verificando configuração</div></div><div class="metric"><div class="metric-top">OPERAÇÕES <span>◎</span></div><div class="metric-number" id="sessions-count">00 <small>nesta sessão</small></div><div class="metric-note">Histórico local da página</div></div><div class="metric"><div class="metric-top">POSTURA DE SEGURANÇA <span>♧</span></div><div class="metric-text green">Defensiva</div><div class="metric-note"><span class="low-dot"></span> Sem execução de ferramentas</div></div></section>
+<section class="dashboard panel-view active" id="view-overview">
+ <div class="primary-column">
+  <div class="card chat-card">
+    <div class="card-heading">
+      <div><div class="section-kicker">01 / INTERAÇÃO</div><h2><span class="icon cyan">✧</span> Console do agente</h2></div>
+      <div class="card-actions">
+        <button id="new-session" type="button" class="ghost-btn" title="Iniciar nova sessão local">Nova sessão</button>
+        <span class="tag">CHAT INTERATIVO</span>
+      </div>
+    </div>
+    <div class="chat-area">
+      <div class="chat-placeholder"><div class="orbit">⬡</div><h3>Como posso ajudar na sua operação?</h3><p>Selecione uma análise abaixo ou descreva sua necessidade de cibersegurança.</p></div>
+      <div id="messages" class="messages" aria-live="polite"></div>
+    </div>
+    <section class="suggestions" aria-label="Modelos de prompt">
+      <div class="suggestion-copy">
+        <strong>📝 Modelos de prompt</strong>
+        <p>Copie um exemplo e preencha o que estiver entre colchetes. Não precisa escrever de forma perfeita; se faltar contexto, o agente pode pedir mais detalhes.</p>
+      </div>
+      <button type="button" data-prompt="Analise estes logs: [cole os logs]">✦ Analise estes logs</button>
+      <button type="button" data-prompt="Investigue este alerta: [descreva o alerta e o ativo afetado]">◉ Investigue este alerta</button>
+      <button type="button" data-prompt="Ajude a priorizar estas vulnerabilidades: [cole os achados e o contexto dos ativos]">⬡ Priorize vulnerabilidades</button>
+    </section>
+    <form id="chat-form">
+      <label for="chat-input" class="sr-only">Mensagem para o agente</label>
+      <textarea id="chat-input" placeholder="Descreva um evento, faça uma pergunta ou solicite uma análise..." rows="2" maxlength="20000" required></textarea>
+      <div class="inputbar">
+        <div class="input-help"><span id="char-count">0 / 20.000</span> · ↵ Enter para enviar · Shift+Enter para nova linha</div>
+        <div class="input-right">
+          <select id="skill-select" aria-label="Selecionar habilidade"><option value="">✧ Skill automática</option></select>
+          <button id="send" type="submit">Enviar <span>↗</span></button>
+        </div>
+      </div>
+    </form>
+  </div>
+ </div>
+ <div class="secondary-column">
+  <div class="card skills-snapshot"><div class="card-heading"><div><div class="section-kicker">02 / CAPACIDADES</div><h2>Skills especializadas</h2></div><button class="link-btn" data-view="skills">Ver todas →</button></div><div id="skill-preview"></div></div>
+  <div class="card flow-card"><div class="section-kicker">03 / ARQUITETURA</div><h2>Fluxo operacional</h2><div class="flow"><div class="flow-step"><span>01</span><div><b>Entrada</b><small>Solicitação do usuário</small></div></div><i>↓</i><div class="flow-step"><span>02</span><div><b>Orquestração</b><small>AGENTS.md + roteamento</small></div></div><i>↓</i><div class="flow-step"><span>03</span><div><b>Execução</b><small>Skills + conhecimento + LLM</small></div></div><i>↓</i><div class="flow-step"><span>04</span><div><b>Resultado</b><small>Análise e recomendações</small></div></div></div></div>
+ </div>
+</section>
+<section id="view-chat" class="panel-view"><div class="card info-card"><div class="section-kicker">CONVERSAÇÃO</div><h2>Chat do agente</h2><p>O console interativo está disponível na Visão geral, com seleção automática ou manual de Skills.</p><button class="primary-btn" data-view="overview">Abrir console →</button></div></section>
+<section id="view-skills" class="panel-view"><div class="card info-card"><div class="section-kicker">CATÁLOGO</div><h2>Skills de cibersegurança</h2><p>O Harness carrega a Skill selecionada para compor o contexto enviado ao modelo.</p><div id="skill-grid" class="skill-grid"></div></div></section>
+<section id="view-knowledge" class="panel-view"><div class="card info-card"><div class="section-kicker">REFERÊNCIAS</div><h2>Base de conhecimento</h2><p>Arquivos declarativos em <code>agent/knowledge/</code>, carregados conforme as Skills selecionadas.</p><div class="knowledge-grid"><div><b>NIST CSF 2.0</b><small>Governança e gestão de riscos</small></div><div><b>MITRE ATT&CK</b><small>Ameaças, técnicas e detecção</small></div><div><b>OWASP Top 10</b><small>Segurança das aplicações</small></div><div><b>Security Policies</b><small>Limites e autorização</small></div></div></div></section>
+<section id="view-activity" class="panel-view"><div class="card info-card"><div class="section-kicker">TELEMETRIA DE INTERFACE</div><h2>Atividade nesta página</h2><p>Exibe apenas solicitações desta aba. O protótipo não implementa auditoria persistente.</p><div id="activity-list" class="activity-list">Nenhuma interação enviada.</div></div></section>
+<footer>CYBERSEC AGENT <span>◆</span> DEFENSIVE INTELLIGENCE · LOCAL MVP <span class="foot-right">Arquitetura declarativa · 7 Skills</span></footer>
+</main></div></div>
+<div class="toast" role="status" id="toast" aria-live="polite"></div>
+</body></html>
