@@ -1,6 +1,6 @@
 # CyberSec Agent 🛡️
 
-Agente declarativo de **cibersegurança defensiva** com sete Skills especializadas  e harness. Inspirado na organização do [DIO Agent](https://github.com/digitalinnovationone/dio-agent), mas com conteúdo e políticas próprios.
+Plataforma de agentes especializados em **cibersegurança defensiva** e desenvolvimento de software. Inclui Skills modulares e um harness próprio. Inspirada na organização do [DIO Agent](https://github.com/digitalinnovationone/dio-agent), com conteúdo e políticas próprios.
 
 ## Início rápido
 
@@ -32,7 +32,7 @@ Para usar o projeto com um harness externo, como Codex, abra a pasta do reposit�
 - `docs/test-cases.md`: casos para validação manual.
 - `agent_platform/registry.py`: catálogo de perfis e capacidades dos agentes.
 - `streamlit_app.py`: plataforma Streamlit com conversas isoladas por agente.
-- `skills/software-planning/SKILL.md`: capacidade de Planejamento, usada pelo primeiro agente de etapa do SDLC.
+- `skills/software-planning/SKILL.md`: capacidade própria do agente Planejamento no fluxo SDLC.
 
 ## Skills
 
@@ -46,6 +46,12 @@ Para usar o projeto com um harness externo, como Codex, abra a pasta do reposit�
 | `security-assessment` | Avaliação de controles e lacunas |
 | `security-report` | Relatórios executivos e técnicos |
 | `software-planning` | Objetivo, escopo, prioridades e critérios de sucesso de projetos de software |
+| `software-analysis` | Requisitos, restrições e critérios de aceite |
+| `software-design` | Arquitetura, interfaces e decisões técnicas |
+| `software-implementation` | Tarefas e alterações de código revisáveis |
+| `software-testing` | Testes, qualidade e regressão |
+| `software-deployment` | Release, prontidão e plano de reversão |
+| `software-maintenance` | Suporte, correções e evolução contínua |
 
 ## Uso seguro
 

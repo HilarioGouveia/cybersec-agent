@@ -38,6 +38,12 @@ Quando a intenção do usuário corresponder a uma habilidade, **leia o arquivo 
 | Avaliação de segurança | Avaliar controles, lacunas e plano de melhorias em segurança | `skills/security-assessment/SKILL.md` |
 | Relatório de segurança | Sintetizar achados para público técnico ou executivo | `skills/security-report/SKILL.md` |
 | Planejamento de software | Definir objetivo, escopo, prioridades, riscos e critérios de sucesso | `skills/software-planning/SKILL.md` |
+| Análise de software | Organizar requisitos, restrições e critérios de aceite | `skills/software-analysis/SKILL.md` |
+| Projeto técnico | Desenhar arquitetura, interfaces e decisões | `skills/software-design/SKILL.md` |
+| Implementação de software | Decompor e propor alterações de código | `skills/software-implementation/SKILL.md` |
+| Testes de software | Planejar e analisar validações e regressões | `skills/software-testing/SKILL.md` |
+| Implantação de software | Preparar release, monitoramento e rollback | `skills/software-deployment/SKILL.md` |
+| Manutenção de software | Priorizar suporte, correções e evolução | `skills/software-maintenance/SKILL.md` |
 
 ### Regras de seleção
 

@@ -18,6 +18,12 @@ SKILLS = {
     'security-assessment': ('assessment', 'controles', 'nist', 'postura de segurança', 'governança', 'auditoria'),
     'security-report': ('relatório', 'reporte', 'report', 'resumo executivo'),
     'software-planning': ('planejamento', 'planejar', 'escopo', 'objetivo do produto', 'roadmap', 'stakeholders', 'backlog', 'visão do produto'),
+    'software-analysis': ('análise de requisitos', 'analise de requisitos', 'analisar requisitos', 'requisitos funcionais', 'requisitos não funcionais', 'histórias de usuário', 'casos de uso', 'critérios de aceite', 'levantamento de requisitos'),
+    'software-design': ('projeto de software', 'arquitetura de software', 'desenho técnico', 'componentes do sistema', 'diagrama de arquitetura', 'decisão arquitetural'),
+    'software-implementation': ('implementação', 'implementar', 'desenvolver', 'escrever código', 'refatorar', 'bug de software', 'código de aplicação'),
+    'software-testing': ('testes', 'teste automatizado', 'testes de regressão', 'plano de testes', 'qualidade de software', 'cobertura de testes', 'qa'),
+    'software-deployment': ('implantação', 'deploy', 'release', 'publicação do sistema', 'rollback', 'pipeline de entrega', 'migração de produção'),
+    'software-maintenance': ('manutenção de software', 'monitoramento da aplicação', 'suporte do sistema', 'atualização do software', 'correção em produção', 'dívida técnica'),
 }
 
 # Padrões compilados com fronteira de palavra para evitar falsos positivos (ex.: "log" em "catálogo").
@@ -35,6 +41,12 @@ KNOWLEDGE = {
     'security-assessment': ['nist-csf.md', 'security-policies.md'],
     'security-report': ['security-policies.md'],
     'software-planning': [],
+    'software-analysis': [],
+    'software-design': [],
+    'software-implementation': [],
+    'software-testing': [],
+    'software-deployment': [],
+    'software-maintenance': [],
 }
 
 MAX_CHARS = 30000

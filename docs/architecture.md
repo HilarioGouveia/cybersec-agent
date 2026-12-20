@@ -9,7 +9,7 @@
 - **SKILL.md**: fluxo de execução de uma atividade específica.
 - **Ferramentas externas**: conexões opcionais, cuja configuração, autenticação e permissões ficam fora do escopo deste pacote.
 
-O `CyberSec Agent` é o primeiro perfil registrado e atua transversalmente. `Planejamento` é o primeiro agente por etapa do SDLC e usa contexto e capacidades próprios. O fluxo definido para a plataforma é Planejamento → Análise → Projeto → Implementação → Testes → Implantação → Manutenção. A interface compartilhada reutiliza o runtime `harness/engine.py`; adicionar outro agente requer registrar um perfil com capacidades, instruções e arquivos de contexto próprios.
+O `CyberSec Agent` atua transversalmente. Planejamento, Análise, Projeto, Implementação, Testes, Implantação e Manutenção têm agentes com contexto e capacidades próprios. A interface compartilhada reutiliza o runtime `harness/engine.py`; adicionar outro agente requer registrar um perfil com capacidades, instruções e arquivos de contexto próprios.
 
 ## Roteamento
 
