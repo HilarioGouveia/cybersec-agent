@@ -101,6 +101,7 @@ SKILL_LABELS = {
     'security-code-review': 'Revisão de código seguro',
     'security-assessment': 'Avaliação de segurança',
     'security-report': 'Geração de relatórios',
+    'software-planning': 'Planejamento de software',
 }
 
 
