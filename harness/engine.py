@@ -39,6 +39,7 @@ MAX_CHARS = 30000
 MAX_MESSAGE_CHARS = 20000
 MAX_HISTORY_MESSAGES = 12
 REQUEST_TIMEOUT_SECONDS = 90
+OLLAMA_TIMEOUT_SECONDS = 300
 MAX_RESPONSE_BYTES = 4_000_000
 
 DEFAULT_ENDPOINTS = {
@@ -61,27 +62,37 @@ def read_project(relative):
     return path.read_text(encoding='utf-8')[:MAX_CHARS]
 
 
-def route(message, forced=None):
+def route(message, forced=None, allowed=None):
+    available = list(SKILLS) if allowed is None else list(allowed)
     if forced:
         if forced not in SKILLS:
             raise ValueError('Skill inválida: ' + forced)
+        if forced not in available:
+            raise ValueError('Skill não disponível para este agente: ' + forced)
         return [forced]
     scores = {
         name: sum(1 for pattern in patterns if pattern.search(message))
-        for name, patterns in _SKILL_PATTERNS.items()
+        for name, patterns in _SKILL_PATTERNS.items() if name in available
     }
     relevant = sorted(
         (n for n, s in scores.items() if s > 0),
-        key=lambda n: (-scores[n], list(SKILLS).index(n)),
+        key=lambda n: (-scores[n], available.index(n)),
     )
     return relevant[:3]
 
 
-def build_context(skills):
+def build_context(skills, agent_name=None, agent_instructions=None):
     portions = [
         'INSTRUÇÕES CENTRAIS\n' + read_project('AGENTS.md'),
         'PERSONA\n' + read_project('agent/persona.md'),
     ]
+    if agent_name or agent_instructions:
+        profile = 'PERFIL DO AGENTE\n'
+        if agent_name:
+            profile += 'Nome: ' + agent_name + '\n'
+        if agent_instructions:
+            profile += agent_instructions
+        portions.append(profile)
     for skill in skills:
         portions.append('SKILL SELECIONADA: ' + skill + '\n' + read_project('skills/' + skill + '/SKILL.md'))
     knowledge = {'security-policies.md'}
@@ -158,9 +169,10 @@ class LLMProviderAdapter:
             raise ValueError('Forneça um nome de modelo válido')
 
         req = self._build_request(messages)
+        timeout = OLLAMA_TIMEOUT_SECONDS if self.provider == 'ollama' else REQUEST_TIMEOUT_SECONDS
         try:
             opener = build_opener(_NoRedirectHandler())
-            with opener.open(req, timeout=REQUEST_TIMEOUT_SECONDS) as response:
+            with opener.open(req, timeout=timeout) as response:
                 body = response.read(MAX_RESPONSE_BYTES + 1)
                 if len(body) > MAX_RESPONSE_BYTES:
                     raise RuntimeError('Resposta do provedor excede o limite de tamanho')
@@ -168,6 +180,8 @@ class LLMProviderAdapter:
         except HTTPError as exc:
             raise RuntimeError('Erro HTTP do provedor: ' + str(exc.code)) from exc
         except (URLError, TimeoutError) as exc:
+            if isinstance(exc, TimeoutError) or (isinstance(exc, URLError) and isinstance(exc.reason, TimeoutError)):
+                raise RuntimeError('Tempo esgotado aguardando resposta do provedor.') from exc
             raise RuntimeError('Sem conexão com o provedor; confira URL e serviço.') from exc
         return self._extract_content(result)
 
@@ -178,10 +192,17 @@ def call_llm(messages, provider, model, endpoint=None):
 
 
 class Session:
-    def __init__(self, provider='dry-run', model='', endpoint=None):
+    def __init__(self, provider='dry-run', model='', endpoint=None,
+                 agent_name=None, agent_instructions=None, allowed_skills=None):
         self.provider = provider
         self.model = model
         self.endpoint = endpoint
+        self.agent_name = agent_name
+        self.agent_instructions = agent_instructions
+        self.allowed_skills = tuple(SKILLS) if allowed_skills is None else tuple(allowed_skills)
+        unknown = set(self.allowed_skills) - set(SKILLS)
+        if unknown:
+            raise ValueError('Skills desconhecidas no perfil: ' + ', '.join(sorted(unknown)))
         self.history = []
 
     def ask(self, text, forced=None):
@@ -189,8 +210,8 @@ class Session:
             raise ValueError('Digite uma solicitação')
         if len(text) > MAX_MESSAGE_CHARS:
             raise ValueError('Mensagem longa demais (limite de 20.000 caracteres)')
-        selected = route(text, forced)
-        context = build_context(selected)
+        selected = route(text, forced, self.allowed_skills)
+        context = build_context(selected, self.agent_name, self.agent_instructions)
         # A cada turno, use contexto novo do projeto e histórico curto em memória.
         messages = [{'role': 'system', 'content': context}] + self.history[-MAX_HISTORY_MESSAGES:] + [{'role': 'user', 'content': text}]
         answer = call_llm(messages, self.provider, self.model, self.endpoint)

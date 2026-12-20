@@ -4,14 +4,14 @@ Agente declarativo de **cibersegurança defensiva** com sete Skills especializad
 
 ## Início rápido
 
-O projeto requer Python 3.10 ou superior e usa `uv` para gerenciar o ambiente. Não há dependências Python de terceiros. Instale o `uv` seguindo a [documentação oficial](https://docs.astral.sh/uv/getting-started/installation/) e, na raiz do repositório, execute:
+O projeto requer Python 3.10 ou superior e usa `uv` para gerenciar o ambiente. O harness CLI e a Web usam a biblioteca padrão; a interface Streamlit adiciona suas dependências próprias. Instale o `uv` seguindo a [documentação oficial](https://docs.astral.sh/uv/getting-started/installation/) e, na raiz do repositório, execute:
 
 ```bash
 uv sync
 uv run python -m harness --ask "Analise estes logs de exemplo e apresente hipóteses sem inventar eventos."
 ```
 
-Para usar o projeto com um harness externo, como Codex, abra a pasta do repositório nesse ambiente. Para iniciar o CLI ou a interface Web próprios, copie `.env.example` para `.env` e siga o guia unificado [`HARNESS.md`](HARNESS.md).
+Para usar o projeto com um harness externo, como Codex, abra a pasta do repositório nesse ambiente. Para iniciar CLI, Web ou a plataforma Streamlit, copie `.env.example` para `.env` e siga o guia unificado [`HARNESS.md`](HARNESS.md).
 
 1. Abra a pasta `cybersec-agent` no harness compatível com `AGENTS.md`.
 2. Verifique se o harness lê `AGENTS.md` e consegue acessar `skills/*/SKILL.md` (a compatibilidade varia conforme o ambiente).
@@ -30,6 +30,8 @@ Para usar o projeto com um harness externo, como Codex, abra a pasta do reposit�
 - [`docs/glossary.md`](docs/glossary.md): glossário de termos e siglas usados no projeto.
 - [`docs/youcom-mcp.md`](docs/youcom-mcp.md): referência para conectar a busca do You.com via MCP.
 - `docs/test-cases.md`: casos para validação manual.
+- `agent_platform/registry.py`: catálogo de perfis e capacidades dos agentes.
+- `streamlit_app.py`: plataforma Streamlit com conversas isoladas por agente.
 
 ## Skills
 
@@ -58,7 +60,7 @@ Conteúdo de referência resumido. Consulte as fontes originais para atualizaç�
 
 ## Formas de uso
 
-O projeto pode ser usado em um harness externo compatível com `AGENTS.md` ou pelo harness próprio, que inclui CLI e Web. O guia [`HARNESS.md`](HARNESS.md) cobre configuração e comandos para as duas opções.
+O projeto pode ser usado em um harness externo compatível com `AGENTS.md` ou pelas interfaces próprias de CLI, Web e Streamlit. O guia [`HARNESS.md`](HARNESS.md) cobre configuração e comandos para cada opção.
 
 ### Pesquisa na web
 

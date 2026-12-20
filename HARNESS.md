@@ -6,7 +6,7 @@ O projeto pode ser usado de duas formas: com um harness externo compatível com 
 
 - Python 3.10 ou superior.
 - [`uv`](https://docs.astral.sh/uv/getting-started/installation/).
-- Sem dependências Python de terceiros.
+- CLI e Web usam a biblioteca padrão; a interface Streamlit instala dependências próprias.
 
 Na raiz do repositório, sincronize o ambiente:
 
@@ -57,6 +57,22 @@ uv run --env-file .env python -m web.server
 ```
 
 Abra <http://127.0.0.1:8765>. O servidor escuta somente no loopback por padrão. A interface oferece o catálogo de Skills, chat e atividade temporária.
+
+## Plataforma própria: Streamlit
+
+A plataforma Streamlit oferece um catálogo de agentes, conversas isoladas por agente, perfil, Skills e contexto. O CyberSec Agent é o primeiro agente registrado. Inicie localmente com:
+
+```bash
+uv run --env-file .env streamlit run streamlit_app.py
+```
+
+Abra <http://localhost:8501>. O catálogo é extensível pelo registro em `agent_platform/registry.py`. O mesmo runtime Python do harness é reutilizado; a camada Streamlit é independente da interface Web atual.
+
+### Deploy no Streamlit Community Cloud
+
+O arquivo de entrada é `streamlit_app.py` e `requirements.txt` lista as dependências exportadas do lockfile do `uv`. Conecte o repositório GitHub, escolha a branch e informe esse arquivo como entrypoint. Configure `CYBERSEC_PROVIDER`, `CYBERSEC_MODEL`, `CYBERSEC_ENDPOINT` e, quando necessário, `CYBERSEC_API_KEY` nos secrets do app; não publique credenciais no `.env` nem no Git.
+
+O Ollama em `127.0.0.1` só funciona para execução local. Em um deploy remoto, configure um endpoint acessível pelo app hospedado. O estado de conversa é separado por sessão do navegador e não persiste após o encerramento da sessão.
 
 ## Configurar provedores LLM
 

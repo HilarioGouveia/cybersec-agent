@@ -8,5 +8,6 @@ __pycache__/
 .venv/
 .python-version
 .uv-cache/
+.streamlit/secrets.toml
 .cache/
 .DS_Store

@@ -3,10 +3,13 @@
 ## Componentes
 
 - **Harness**: ambiente externo que interpreta instruções e disponibiliza modelo e ferramentas (não incluído neste repositório).
+- **Plataforma multiagente**: catálogo de perfis em `agent_platform/registry.py` e interface Streamlit em `streamlit_app.py`; cada agente define instruções, Skills e conversas em estado de sessão próprio.
 - **AGENTS.md**: política central, identidade e diretório de Skills.
 - **Persona / knowledge**: estilo e contexto documental.
 - **SKILL.md**: fluxo de execução de uma atividade específica.
 - **Ferramentas externas**: conexões opcionais, cuja configuração, autenticação e permissões ficam fora do escopo deste pacote.
+
+O `CyberSec Agent` é o primeiro perfil registrado. A interface compartilhada reutiliza o runtime `harness/engine.py`; adicionar outro agente requer registrar um perfil com capacidades e instruções próprias.
 
 ## Roteamento
 
