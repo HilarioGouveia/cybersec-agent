@@ -60,7 +60,7 @@ Abra <http://127.0.0.1:8765>. O servidor escuta somente no loopback por padrão.
 
 ## Plataforma própria: Streamlit
 
-A plataforma Streamlit oferece um catálogo de agentes, conversas isoladas por agente, perfil, Skills e contexto. O CyberSec Agent é o primeiro agente registrado. Inicie localmente com:
+A plataforma Streamlit oferece um catálogo de agentes, conversas isoladas por agente, perfil, Skills e contexto. O CyberSec Agent é o especialista transversal, e Planejamento é o primeiro agente do fluxo SDLC. Inicie localmente com:
 
 ```bash
 uv run --env-file .env streamlit run streamlit_app.py

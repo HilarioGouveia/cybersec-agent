@@ -2,6 +2,6 @@
 
 Cada diretório contém uma skill declarativa em `SKILL.md`. Registre cada skill no `AGENTS.md` do agente para descoberta pelo harness compatível.
 
-Skills: vulnerability-analysis, incident-response, threat-intelligence, log-analysis, security-code-review, security-assessment, security-report
+Skills: vulnerability-analysis, incident-response, threat-intelligence, log-analysis, security-code-review, security-assessment, security-report, software-planning
 
 Somente ações defensivas autorizadas; mantenha aprovações humanas para alterações de impacto.

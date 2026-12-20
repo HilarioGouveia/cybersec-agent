@@ -219,12 +219,14 @@ with main_col.container(height=620, border=True, key='main-panel', autoscroll=Tr
 with context_col.container(height=620, border=True, key='context-panel'):
     st.markdown('### Perfil do agente')
     st.markdown('<div class="semantic-card"><strong>' + agent.name + '</strong><small>' + agent.description + '</small></div>', unsafe_allow_html=True)
+    stage_text = 'Agente transversal' if agent.stage is None else 'Etapa SDLC · ' + agent.stage
+    st.markdown('<div class="semantic-card"><strong>◷ ' + stage_text + '</strong><small>Perfil e sessões próprios</small></div>', unsafe_allow_html=True)
 
     st.markdown('<div class="semantic-card skill-violet"><strong>◇ Capacidades</strong><small>' + str(len(agent.skills)) + ' Skills disponíveis para este agente</small></div>', unsafe_allow_html=True)
     with st.expander('Ver Skills'):
         for skill in agent.skills:
             st.markdown('• ' + SKILL_LABELS[skill])
 
-    st.markdown('<div class="semantic-card knowledge-yellow"><strong>▤ Base de conhecimento</strong><small>Referências e políticas carregadas conforme a Skill selecionada</small></div>', unsafe_allow_html=True)
+    st.markdown('<div class="semantic-card knowledge-yellow"><strong>▤ Contexto do agente</strong><small>Instruções e referências selecionadas conforme o perfil e a capacidade</small></div>', unsafe_allow_html=True)
     st.markdown('<div class="semantic-card guardrail-rose"><strong>♧ Salvaguardas</strong><small>Uso defensivo, evidências rastreáveis e controle humano</small></div>', unsafe_allow_html=True)
     st.markdown('<div class="semantic-card output-green"><strong>▣ Sessão isolada</strong><small>Histórico mantido nesta sessão do navegador e neste agente</small></div>', unsafe_allow_html=True)

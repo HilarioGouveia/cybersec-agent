@@ -32,6 +32,7 @@ Para usar o projeto com um harness externo, como Codex, abra a pasta do reposit�
 - `docs/test-cases.md`: casos para validação manual.
 - `agent_platform/registry.py`: catálogo de perfis e capacidades dos agentes.
 - `streamlit_app.py`: plataforma Streamlit com conversas isoladas por agente.
+- `skills/software-planning/SKILL.md`: capacidade de Planejamento, usada pelo primeiro agente de etapa do SDLC.
 
 ## Skills
 
@@ -44,6 +45,7 @@ Para usar o projeto com um harness externo, como Codex, abra a pasta do reposit�
 | `security-code-review` | Revisão de código orientada a segurança |
 | `security-assessment` | Avaliação de controles e lacunas |
 | `security-report` | Relatórios executivos e técnicos |
+| `software-planning` | Objetivo, escopo, prioridades e critérios de sucesso de projetos de software |
 
 ## Uso seguro
 

@@ -17,6 +17,7 @@ SKILLS = {
     'security-code-review': ('código', 'code review', 'repositório', 'appsec', 'script', 'injeção'),
     'security-assessment': ('assessment', 'controles', 'nist', 'postura de segurança', 'governança', 'auditoria'),
     'security-report': ('relatório', 'reporte', 'report', 'resumo executivo'),
+    'software-planning': ('planejamento', 'planejar', 'escopo', 'objetivo do produto', 'roadmap', 'stakeholders', 'backlog', 'visão do produto'),
 }
 
 # Padrões compilados com fronteira de palavra para evitar falsos positivos (ex.: "log" em "catálogo").
@@ -33,6 +34,7 @@ KNOWLEDGE = {
     'security-code-review': ['owasp.md'],
     'security-assessment': ['nist-csf.md', 'security-policies.md'],
     'security-report': ['security-policies.md'],
+    'software-planning': [],
 }
 
 MAX_CHARS = 30000
@@ -81,10 +83,12 @@ def route(message, forced=None, allowed=None):
     return relevant[:3]
 
 
-def build_context(skills, agent_name=None, agent_instructions=None):
+def build_context(skills, agent_name=None, agent_instructions=None,
+                  context_files=None, base_knowledge=None):
+    context_files = ('AGENTS.md', 'agent/persona.md') if context_files is None else context_files
     portions = [
-        'INSTRUÇÕES CENTRAIS\n' + read_project('AGENTS.md'),
-        'PERSONA\n' + read_project('agent/persona.md'),
+        'INSTRUÇÕES DE CONTEXTO: ' + item + '\n' + read_project(item)
+        for item in context_files
     ]
     if agent_name or agent_instructions:
         profile = 'PERFIL DO AGENTE\n'
@@ -95,7 +99,7 @@ def build_context(skills, agent_name=None, agent_instructions=None):
         portions.append(profile)
     for skill in skills:
         portions.append('SKILL SELECIONADA: ' + skill + '\n' + read_project('skills/' + skill + '/SKILL.md'))
-    knowledge = {'security-policies.md'}
+    knowledge = {'security-policies.md'} if base_knowledge is None else set(base_knowledge)
     for skill in skills:
         knowledge.update(KNOWLEDGE[skill])
     for item in sorted(knowledge):
@@ -193,12 +197,15 @@ def call_llm(messages, provider, model, endpoint=None):
 
 class Session:
     def __init__(self, provider='dry-run', model='', endpoint=None,
-                 agent_name=None, agent_instructions=None, allowed_skills=None):
+                 agent_name=None, agent_instructions=None, allowed_skills=None,
+                 context_files=None, base_knowledge=None):
         self.provider = provider
         self.model = model
         self.endpoint = endpoint
         self.agent_name = agent_name
         self.agent_instructions = agent_instructions
+        self.context_files = None if context_files is None else tuple(context_files)
+        self.base_knowledge = None if base_knowledge is None else tuple(base_knowledge)
         self.allowed_skills = tuple(SKILLS) if allowed_skills is None else tuple(allowed_skills)
         unknown = set(self.allowed_skills) - set(SKILLS)
         if unknown:
@@ -211,7 +218,13 @@ class Session:
         if len(text) > MAX_MESSAGE_CHARS:
             raise ValueError('Mensagem longa demais (limite de 20.000 caracteres)')
         selected = route(text, forced, self.allowed_skills)
-        context = build_context(selected, self.agent_name, self.agent_instructions)
+        context = build_context(
+            selected,
+            self.agent_name,
+            self.agent_instructions,
+            self.context_files,
+            self.base_knowledge,
+        )
         # A cada turno, use contexto novo do projeto e histórico curto em memória.
         messages = [{'role': 'system', 'content': context}] + self.history[-MAX_HISTORY_MESSAGES:] + [{'role': 'user', 'content': text}]
         answer = call_llm(messages, self.provider, self.model, self.endpoint)
