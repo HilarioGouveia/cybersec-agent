@@ -70,7 +70,7 @@ Abra <http://localhost:8501>. O catálogo é extensível pelo registro em `agent
 
 ### Deploy no Streamlit Community Cloud
 
-O arquivo de entrada é `streamlit_app.py` e `requirements.txt` lista as dependências exportadas do lockfile do `uv`. Conecte o repositório GitHub, escolha a branch e informe esse arquivo como entrypoint. Configure `CYBERSEC_PROVIDER`, `CYBERSEC_MODEL`, `CYBERSEC_ENDPOINT` e, quando necessário, `CYBERSEC_API_KEY` nos secrets do app; não publique credenciais no `.env` nem no Git.
+O arquivo de entrada é `streamlit_app.py` e `requirements.txt` lista as dependências exportadas do lockfile do `uv`. Conecte o repositório GitHub, escolha a branch e informe esse arquivo como entrypoint. Configure `CYBERSEC_PROVIDER`, `CYBERSEC_MODEL`, `CYBERSEC_ENDPOINT` e, quando necessário, `CYBERSEC_API_KEY` nos secrets do app; não publique credenciais no `.env` nem no Git. Defina `CYBERSEC_RUNTIME_MODE=cloud` para exibir o modo hospedado na interface.
 
 O Ollama em `127.0.0.1` só funciona para execução local. Em um deploy remoto, configure um endpoint acessível pelo app hospedado. O estado de conversa é separado por sessão do navegador e não persiste após o encerramento da sessão.
 
@@ -98,6 +98,16 @@ CYBERSEC_API_KEY=SUA_CHAVE
 ```
 
 Para outro provedor compatível, configure também `CYBERSEC_ENDPOINT=https://seu-servidor/v1/chat/completions`. O envio de `CYBERSEC_API_KEY` a um endpoint remoto personalizado exige que o destino seja validado e que `CYBERSEC_ALLOW_CUSTOM_ENDPOINT_KEY=1` esteja definido. O harness bloqueia redirecionamentos do provedor. As diferenças entre provedores podem exigir ajustes; consulte o [formato Chat Completions](https://developers.openai.com/api/reference/resources/chat/subresources/completions/methods/create).
+
+### Groq
+
+```dotenv
+CYBERSEC_PROVIDER=groq
+CYBERSEC_MODEL=ID_DO_MODELO_DISPONIVEL_NA_GROQ
+CYBERSEC_API_KEY=SUA_CHAVE_GROQ
+```
+
+O harness usa `https://api.groq.com/openai/v1/chat/completions` e autentica com `CYBERSEC_API_KEY`. Consulte a [documentação da API Groq](https://console.groq.com/docs/api-reference#chat-create).
 
 ## Testes e validação local
 

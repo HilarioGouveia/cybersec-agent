@@ -59,6 +59,7 @@ MAX_RESPONSE_BYTES = 4_000_000
 DEFAULT_ENDPOINTS = {
     'ollama': 'http://127.0.0.1:11434/api/chat',
     'openai-compatible': 'https://api.openai.com/v1/chat/completions',
+    'groq': 'https://api.groq.com/openai/v1/chat/completions',
 }
 
 
@@ -144,11 +145,12 @@ class LLMProviderAdapter:
         url = self.endpoint or DEFAULT_ENDPOINTS[self.provider]
         _, is_local = self._validate_endpoint(url)
         headers = {'Content-Type': 'application/json'}
-        if self.provider == 'openai-compatible':
+        if self.provider in ('openai-compatible', 'groq'):
             key = os.environ.get('CYBERSEC_API_KEY', '')
             if not key and not is_local:
                 raise ValueError('Configure CYBERSEC_API_KEY no ambiente')
-            if key and self.endpoint and not is_local and os.environ.get('CYBERSEC_ALLOW_CUSTOM_ENDPOINT_KEY') != '1':
+            is_custom_endpoint = self.endpoint and url != DEFAULT_ENDPOINTS[self.provider]
+            if key and is_custom_endpoint and not is_local and os.environ.get('CYBERSEC_ALLOW_CUSTOM_ENDPOINT_KEY') != '1':
                 raise ValueError(
                     'O envio de CYBERSEC_API_KEY a um endpoint personalizado exige '
                     'CYBERSEC_ALLOW_CUSTOM_ENDPOINT_KEY=1 após validar o destino.'
@@ -194,7 +196,24 @@ class LLMProviderAdapter:
                     raise RuntimeError('Resposta do provedor excede o limite de tamanho')
                 result = json.loads(body.decode('utf-8'))
         except HTTPError as exc:
-            raise RuntimeError('Erro HTTP do provedor: ' + str(exc.code)) from exc
+            detail = ''
+            try:
+                error_body = exc.read(4096).decode('utf-8', errors='replace')
+                payload = json.loads(error_body)
+                error_info = payload.get('error', {}) if isinstance(payload, dict) else {}
+                if isinstance(error_info, dict):
+                    message = error_info.get('message', '')
+                    code = error_info.get('code', '')
+                    if isinstance(message, str) and message:
+                        detail = ': ' + message[:500]
+                    if isinstance(code, str) and code:
+                        detail += ' (código: ' + code[:100] + ')'
+            except (ValueError, TypeError, AttributeError):
+                pass
+            api_key = os.environ.get('CYBERSEC_API_KEY', '')
+            if api_key:
+                detail = detail.replace(api_key, '[chave ocultada]')
+            raise RuntimeError('Erro HTTP do provedor: ' + str(exc.code) + detail) from exc
         except (URLError, TimeoutError) as exc:
             if isinstance(exc, TimeoutError) or (isinstance(exc, URLError) and isinstance(exc.reason, TimeoutError)):
                 raise RuntimeError('Tempo esgotado aguardando resposta do provedor.') from exc
@@ -224,11 +243,13 @@ class Session:
             raise ValueError('Skills desconhecidas no perfil: ' + ', '.join(sorted(unknown)))
         self.history = []
 
-    def ask(self, text, forced=None):
+    def ask(self, text, forced=None, on_stage=None):
         if not text.strip():
             raise ValueError('Digite uma solicitação')
         if len(text) > MAX_MESSAGE_CHARS:
             raise ValueError('Mensagem longa demais (limite de 20.000 caracteres)')
+        if on_stage:
+            on_stage('orchestration')
         selected = route(text, forced, self.allowed_skills)
         context = build_context(
             selected,
@@ -239,7 +260,11 @@ class Session:
         )
         # A cada turno, use contexto novo do projeto e histórico curto em memória.
         messages = [{'role': 'system', 'content': context}] + self.history[-MAX_HISTORY_MESSAGES:] + [{'role': 'user', 'content': text}]
+        if on_stage:
+            on_stage('execution')
         answer = call_llm(messages, self.provider, self.model, self.endpoint)
+        if on_stage:
+            on_stage('result')
         self.history.extend([{'role': 'user', 'content': text}, {'role': 'assistant', 'content': answer}])
         self.history = self.history[-MAX_HISTORY_MESSAGES:]
         return selected, answer

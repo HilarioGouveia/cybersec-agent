@@ -6,7 +6,7 @@ from .engine import Session,SKILLS
 
 def main():
     parser=argparse.ArgumentParser(description='CyberSec Harness: execução declarativa de Skills')
-    parser.add_argument('--provider',choices=['dry-run','ollama','openai-compatible'],default=os.getenv('CYBERSEC_PROVIDER','dry-run'))
+    parser.add_argument('--provider',choices=['dry-run','ollama','openai-compatible','groq'],default=os.getenv('CYBERSEC_PROVIDER','dry-run'))
     parser.add_argument('--model',default=os.getenv('CYBERSEC_MODEL',''))
     parser.add_argument('--endpoint',default=os.getenv('CYBERSEC_ENDPOINT') or None,help='URL completa do endpoint de chat; padrão do provedor')
     parser.add_argument('--skill',choices=sorted(SKILLS))
