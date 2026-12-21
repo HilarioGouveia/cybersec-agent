@@ -70,7 +70,7 @@ Abra <http://localhost:8501>. O catálogo é extensível pelo registro em `agent
 
 ### Deploy no Streamlit Community Cloud
 
-O arquivo de entrada é `streamlit_app.py` e `requirements.txt` lista as dependências exportadas do lockfile do `uv`. Conecte o repositório GitHub, escolha a branch e informe esse arquivo como entrypoint. Configure `CYBERSEC_PROVIDER`, `CYBERSEC_MODEL`, `CYBERSEC_ENDPOINT` e, quando necessário, `CYBERSEC_API_KEY` nos secrets do app; não publique credenciais no `.env` nem no Git. Defina `CYBERSEC_RUNTIME_MODE=cloud` para exibir o modo hospedado na interface.
+O arquivo de entrada é `streamlit_app.py` e `requirements.txt` lista as dependências exportadas do lockfile do `uv`. Conecte o repositório GitHub, escolha a branch e informe esse arquivo como entrypoint. Configure `CYBERSEC_PROVIDER`, `CYBERSEC_MODEL`, `CYBERSEC_ENDPOINT` e, quando necessário, `CYBERSEC_API_KEY` nos secrets do app; não publique credenciais no `.env` nem no Git. A interface identifica automaticamente domínios `*.streamlit.app`; em hospedagem com domínio próprio, defina `CYBERSEC_RUNTIME_MODE=cloud` nos secrets para ajustar o indicador de ambiente.
 
 O Ollama em `127.0.0.1` só funciona para execução local. Em um deploy remoto, configure um endpoint acessível pelo app hospedado. O estado de conversa é separado por sessão do navegador e não persiste após o encerramento da sessão.
 

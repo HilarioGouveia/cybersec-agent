@@ -108,6 +108,17 @@ def provider_configuration():
     return provider, model, endpoint
 
 
+def runtime_environment():
+    configured = setting('CYBERSEC_RUNTIME_MODE', '').strip().lower()
+    if configured in ('local', 'cloud'):
+        return configured
+    try:
+        hostname = urlparse(st.context.url).hostname or ''
+    except Exception:
+        hostname = ''
+    return 'cloud' if hostname == 'streamlit.app' or hostname.endswith('.streamlit.app') else 'local'
+
+
 @st.cache_data(ttl=30, show_spinner=False)
 def provider_status(provider, endpoint):
     """Verifica alcance TCP/TLS do provedor sem enviar prompt ou credenciais."""
@@ -209,11 +220,9 @@ def render_workflow(target, state):
 
 
 provider, model, endpoint = provider_configuration()
-runtime_mode = setting('CYBERSEC_RUNTIME_MODE', 'local').strip().lower()
-if runtime_mode not in ('local', 'cloud'):
-    runtime_mode = 'local'
-runtime_label = 'Harness local' if runtime_mode == 'local' else 'Harness na nuvem'
-runtime_detail = 'Interface em execução neste ambiente' if runtime_mode == 'local' else 'Interface hospedada na nuvem'
+runtime_mode = runtime_environment()
+runtime_label = 'Ambiente: Local' if runtime_mode == 'local' else 'Ambiente: Cloud'
+runtime_detail = 'App em execução localmente' if runtime_mode == 'local' else 'App hospedado no Streamlit Community Cloud'
 
 with st.sidebar:
     logo_col, brand_col = st.columns([0.32, 0.68], vertical_alignment='center')
